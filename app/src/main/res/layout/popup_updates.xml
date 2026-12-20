@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="300dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/popup_background"
+    android:gravity="center">
+
+    <TextView
+        android:id="@+id/update_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/main_green"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:text="Täze mümkinçilikler"
+        android:fontFamily="@font/framd"
+        android:layout_marginBottom="15dp"/>
+
+    <TextView
+        android:id="@+id/update_description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/main_green"
+        android:textSize="16sp"
+        android:fontFamily="@font/framd"
+        android:text="1. 7-nji kitap goşuldy.\n2. Näsazlyklar düzedildi.\n3. Programma has-da çaltlandyryldy."
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:id="@+id/btn_close_update"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:text="OK"
+        android:textColor="@color/main_green"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/framd"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"/>
+
+</LinearLayout>

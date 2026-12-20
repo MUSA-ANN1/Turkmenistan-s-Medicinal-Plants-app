@@ -1,5 +1,6 @@
 package com.medicine.kitaphana;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -29,9 +30,11 @@ public class AboutUs extends AppCompatActivity {
     NavigationView navigationView;
     ImageView burgerIcon;
 
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_about_us);
 
         getWindow().setStatusBarColor(getColor(R.color.main_green));
@@ -82,7 +85,7 @@ public class AboutUs extends AppCompatActivity {
 
 
         TextView moses = findViewById(R.id.moses_ac);
-        /*TextView smile = findViewById(R.id.smile_ac);*/
+        TextView smile = findViewById(R.id.smile_ac);
 
         String text_m = moses.getText().toString();
         SpannableString string_m = new SpannableString(text_m);
@@ -102,7 +105,7 @@ public class AboutUs extends AppCompatActivity {
 
 
 
-        /*String text_s = smile.getText().toString();
+        String text_s = smile.getText().toString();
         SpannableString string_s = new SpannableString(text_s);
 
         ClickableSpan clickableSpan_s = new ClickableSpan() {
@@ -116,7 +119,7 @@ public class AboutUs extends AppCompatActivity {
         string_s.setSpan(clickableSpan_s, 0, text_s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
         smile.setText(string_s);
-        smile.setMovementMethod(LinkMovementMethod.getInstance());*/
+        smile.setMovementMethod(LinkMovementMethod.getInstance());
     }
 
 

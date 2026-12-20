@@ -16,6 +16,8 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.PopupWindow;
 import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
@@ -40,21 +42,28 @@ public class Settings extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_settings);
 
         getWindow().setStatusBarColor(getColor(R.color.main_green));
         getWindow().setNavigationBarColor(getColor(R.color.main_green));
 
         CheckBox checkboxSeasonIcon = findViewById(R.id.checkboxSeasonIcon);
+        CheckBox checkboxPhotoFunction = findViewById(R.id.checkboxPhotoFunction);
         SharedPreferences prefs = getSharedPreferences("settings", MODE_PRIVATE);
 
         // Load saved state
         checkboxSeasonIcon.setChecked(prefs.getBoolean("auto_season_icon", false));
+        checkboxPhotoFunction.setChecked(prefs.getBoolean("photo_function_enabled", false));
 
         // Listen for changes
         checkboxSeasonIcon.setOnCheckedChangeListener((buttonView, isChecked) -> {
             prefs.edit().putBoolean("auto_season_icon", isChecked).apply();
             scheduleSeasonWork(isChecked);
+        });
+
+        checkboxPhotoFunction.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            prefs.edit().putBoolean("photo_function_enabled", isChecked).apply();
         });
 
         drawerLayout = findViewById(R.id.drawer_layout);
@@ -107,8 +116,30 @@ public class Settings extends AppCompatActivity {
         t.setText(hint1);
 
         updateDrawerMenuTitles();
+        updateSettingsLabels();
 
         findViewById(R.id.language).setOnClickListener(v -> showLanguagePopup());
+    }
+
+    private void updateSettingsLabels() {
+        TextView tvSeasonIcon = findViewById(R.id.tvSeasonIconLabel);
+        TextView tvPhotoFunction = findViewById(R.id.PhotoFunctionLabel);
+
+        // You might want to add these to strings.xml for localization later
+        // For now, I'll just set them manually or use existing keys if available
+        // The user's activity_settings.xml had "Season Icon" for both.
+        
+        // Let's try to get localized versions if they exist, or just set reasonable defaults
+        try {
+            int seasonResId = getResources().getIdentifier("season_icon" + MainActivity.currentLanguage, "string", getPackageName());
+            if (seasonResId != 0) tvSeasonIcon.setText(getString(seasonResId));
+            
+            int photoResId = getResources().getIdentifier("photo_function" + MainActivity.currentLanguage, "string", getPackageName());
+            if (photoResId != 0) tvPhotoFunction.setText(getString(photoResId));
+            else tvPhotoFunction.setText("Photo Function");
+        } catch (Exception e) {
+            // fallback
+        }
     }
 
 
@@ -223,6 +254,7 @@ public class Settings extends AppCompatActivity {
             t.setText(hint1);
 
             updateDrawerMenuTitles();
+            updateSettingsLabels();
 
             popupWindow.dismiss();
             root.removeView(overlay);

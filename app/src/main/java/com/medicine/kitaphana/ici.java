@@ -1,10 +1,13 @@
 package com.medicine.kitaphana;
 
+import static android.view.View.VISIBLE;
+
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.opengl.Visibility;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -174,6 +177,11 @@ public class ici extends AppCompatActivity {
             }
 
             index++;
+        }
+
+        if (allItems.isEmpty()) {
+            TextView sorry = findViewById(R.id.sorry);
+            sorry.setVisibility(VISIBLE);
         }
     }
 

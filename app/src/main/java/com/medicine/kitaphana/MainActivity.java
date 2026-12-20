@@ -3,24 +3,33 @@ package com.medicine.kitaphana;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.Menu;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.PopupWindow;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
@@ -41,6 +50,13 @@ public class MainActivity extends AppCompatActivity {
 
     public static final String LANG_PREFS = "language_prefs";
     public static final String KEY_LANGUAGE = "current_language";
+    
+    public static final String UPDATE_PREFS = "update_prefs";
+    public static final String KEY_LAST_UPDATE_TEXT = "last_seen_update_text";
+    
+    // Edit this text whenever you want to show a new update popup to users.
+    // The popup will reappear only when this text is different from what they last saw.
+    public static final String CURRENT_UPDATE_TEXT = "1. 7-nji kitap goşuldy.\n2. Näsazlyklar düzedildi.\n3. Programma has-da çaltlandyryldy.";
 
     public static EditText searchEditText;
     ConstraintLayout main;
@@ -51,8 +67,8 @@ public class MainActivity extends AppCompatActivity {
 
     public static String currentLanguage = "TM"; // default
 
-    private List<ImageView> kitapImages = new ArrayList<>();
-    private List<CardView> kitapImagesCheckBox = new ArrayList<>();
+    private List<Book> bookList = new ArrayList<>();
+    private BookAdapter bookAdapter;
     private final List<List<String>> kitapTopicsCache = new ArrayList<>();
 
 
@@ -69,15 +85,19 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        /*requestExactAlarmPermission();
+        searchEditText = findViewById(R.id.editText);
+        main = findViewById(R.id.main);
 
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 2001);
-            }
+        // Load saved search text
+        SharedPreferences prefs = getSharedPreferences(SEARCH_PREFS, MODE_PRIVATE);
+        searchedText = prefs.getString(KEY_SEARCH_TEXT, "");
+        if (!searchedText.isEmpty()) {
+            searchEditText.setText(searchedText);
         }
 
-        scheduleNewYearAlarm();*/
+        // Load saved language
+        SharedPreferences langPrefs = getSharedPreferences(LANG_PREFS, MODE_PRIVATE);
+        currentLanguage = langPrefs.getString(KEY_LANGUAGE, "TM");
 
         preloadTopics();
 
@@ -93,10 +113,17 @@ public class MainActivity extends AppCompatActivity {
 
         FloatingActionButton btnImage = findViewById(R.id.btn_image);
         btnImage.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, Surat.class);
+            Toast eRROR = Toast.makeText(MainActivity.this, "Sorry, this function isn't working due to some updates", Toast.LENGTH_SHORT);
+            eRROR.show();
+            /*Intent intent = new Intent(MainActivity.this, Surat.class);
             startActivity(intent);
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);*/
         });
+
+        // Handle Photo Function visibility setting
+        SharedPreferences settingsPrefs = getSharedPreferences("settings", MODE_PRIVATE);
+        boolean photoHidden = settingsPrefs.getBoolean("photo_function_enabled", false);
+        btnImage.setVisibility(photoHidden ? View.VISIBLE : View.GONE);
 
 
         drawerLayout = findViewById(R.id.drawer_layout);
@@ -139,21 +166,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-
-        searchEditText = findViewById(R.id.editText);
-        main = findViewById(R.id.main);
-
-        // Load saved search text
-        SharedPreferences prefs = getSharedPreferences(SEARCH_PREFS, MODE_PRIVATE);
-        searchedText = prefs.getString(KEY_SEARCH_TEXT, "");
-        if (!searchedText.isEmpty()) {
-            searchEditText.setText(searchedText);
-        }
-
-        // Load saved language
-        SharedPreferences langPrefs = getSharedPreferences(LANG_PREFS, MODE_PRIVATE);
-        currentLanguage = langPrefs.getString(KEY_LANGUAGE, "TM");
-
         int resId = this.getResources().getIdentifier(("Gözle" + MainActivity.currentLanguage), "string", this.getPackageName());
         String hint = this.getString(resId);
         searchEditText.setHint(hint);
@@ -165,36 +177,29 @@ public class MainActivity extends AppCompatActivity {
 
         updateDrawerMenuTitles();
 
-        // Collect kitap images
-        int[] bookIds = {
-                R.id.book1, R.id.book2, R.id.book3, R.id.book4,
-                R.id.book5, R.id.book6, R.id.book7, R.id.book8,
-                R.id.book9, R.id.book10, R.id.book11, R.id.book12,
-                R.id.book13, R.id.book14, R.id.book15, R.id.book16
-        };
-        int[] bookchIds = {
-                R.id.book1c, R.id.book2c, R.id.book3c, R.id.book4c,
-                R.id.book5c, R.id.book6c, R.id.book7c, R.id.book8c,
-                R.id.book9c, R.id.book10c, R.id.book11c, R.id.book12c,
-                R.id.book13c, R.id.book14c, R.id.book15c, R.id.book16c
-        };
+        // Setup RecyclerView with books
+        RecyclerView recyclerView = findViewById(R.id.booksRecyclerView);
+        int columns = getResources().getInteger(R.integer.book_grid_columns);
+        recyclerView.setLayoutManager(new GridLayoutManager(this, columns));
 
-        kitapImages.clear();
-        for (int id : bookIds) {
-            ImageView iv = findViewById(id);
-            if (iv != null) {
-                kitapImages.add(iv);
-            }
-        }
-        kitapImagesCheckBox.clear();
-        for (int ids : bookchIds) {
-            CardView ivs = findViewById(ids);
-            if (ivs != null) {
-                kitapImagesCheckBox.add(ivs);
-            }
+        bookList.clear();
+        int[] drawableIds = {
+                R.drawable.kitap1, R.drawable.kitap2, R.drawable.kitap3, R.drawable.kitap4,
+                R.drawable.kitap5, R.drawable.kitap6, R.drawable.kitap7, R.drawable.kitap8,
+                R.drawable.kitap9, R.drawable.kitap10, R.drawable.kitap11, R.drawable.kitap12,
+                R.drawable.kitap1, R.drawable.kitap14, R.drawable.kitap1, R.drawable.kitap16
+        };
+        for (int i = 0; i < drawableIds.length; i++) {
+            bookList.add(new Book(drawableIds[i], i + 1)); // bookNumber = 1..16
         }
 
-
+        bookAdapter = new BookAdapter(this, bookList, bookNumber -> {
+            kitap = String.valueOf(bookNumber);
+            saveSearchText();
+            startActivity(new Intent(MainActivity.this, ici.class));
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+        });
+        recyclerView.setAdapter(bookAdapter);
 
         setupSearchListener();
 
@@ -202,6 +207,66 @@ public class MainActivity extends AppCompatActivity {
         if (!searchedText.isEmpty()) {
             applySearchFilter(searchedText);
         }
+
+        // Show update popup if the text has changed (meaning a new update is released)
+        SharedPreferences updatePrefs = getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE);
+        String lastSeenUpdate = updatePrefs.getString(KEY_LAST_UPDATE_TEXT, "");
+        if (!lastSeenUpdate.equals(CURRENT_UPDATE_TEXT)) {
+            showUpdatePopup();
+        }
+    }
+    
+    @SuppressLint("MissingInflatedId")
+    private void showUpdatePopup() {
+        ViewGroup root = findViewById(R.id.main);
+        if (root == null) return;
+
+        View overlay = new View(this);
+        overlay.setBackgroundColor(Color.parseColor("#80000000"));
+        root.addView(overlay, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        // Dim background
+        root.setBackgroundColor(ContextCompat.getColor(this, R.color.blured_main_green));
+        getWindow().setStatusBarColor(getColor(R.color.blured_main_green));
+        getWindow().setNavigationBarColor(getColor(R.color.blured_main_green));
+
+        View popupView = getLayoutInflater().inflate(R.layout.popup_updates, null);
+        
+        // Set the update text dynamically from our constant
+        TextView tvDescription = popupView.findViewById(R.id.update_description);
+        if (tvDescription != null) {
+            tvDescription.setText(CURRENT_UPDATE_TEXT);
+        }
+
+        float density = getResources().getDisplayMetrics().density;
+        int widthInPx = (int) (300 * density);
+
+        PopupWindow popupWindow = new PopupWindow(
+                popupView,
+                widthInPx,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                true
+        );
+
+        popupWindow.setOutsideTouchable(false);
+        popupWindow.setElevation(12);
+        
+        root.post(() -> popupWindow.showAtLocation(root, Gravity.CENTER, 0, 0));
+
+        TextView btnClose = popupView.findViewById(R.id.btn_close_update);
+        btnClose.setOnClickListener(v -> popupWindow.dismiss());
+
+        popupWindow.setOnDismissListener(() -> {
+            root.removeView(overlay);
+            root.setBackgroundColor(ContextCompat.getColor(this, R.color.main_green));
+            getWindow().setStatusBarColor(getColor(R.color.main_green));
+            getWindow().setNavigationBarColor(getColor(R.color.main_green));
+            
+            // Mark this specific update text as seen
+            getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE).edit()
+                    .putString(KEY_LAST_UPDATE_TEXT, CURRENT_UPDATE_TEXT)
+                    .apply();
+        });
     }
 
     // When a kitap is clicked
@@ -282,45 +347,45 @@ public class MainActivity extends AppCompatActivity {
 
     private void preloadTopics() {
         kitapTopicsCache.clear();
+        // Pre-fill with empty lists so indexes exist immediately
+        for (int i = 0; i < 16; i++) kitapTopicsCache.add(new ArrayList<>());
 
-        for (int i = 1; i <= 16; i++) {
-            List<String> topicList = new ArrayList<>();
-
-            for (int j = 1; j <= 207; j++) {
-                int topicId = getResources().getIdentifier("K" + i + "T" + j + currentLanguage, "string", getPackageName());
-                int headerId = getResources().getIdentifier("K" + i + "T" + j + "H" + currentLanguage, "string", getPackageName());
-
-                if (topicId != 0) topicList.add(normalize(getString(topicId)));
-                if (headerId != 0) topicList.add(normalize(getString(headerId)));
+        new Thread(() -> {
+            for (int i = 1; i <= 16; i++) {
+                List<String> topicList = new ArrayList<>();
+                for (int j = 1; j <= 207; j++) {
+                    int topicId = getResources().getIdentifier(
+                            "K" + i + "T" + j + currentLanguage, "string", getPackageName());
+                    int headerId = getResources().getIdentifier(
+                            "K" + i + "T" + j + "H" + currentLanguage, "string", getPackageName());
+                    if (topicId  != 0) topicList.add(normalize(getString(topicId)));
+                    if (headerId != 0) topicList.add(normalize(getString(headerId)));
+                }
+                kitapTopicsCache.set(i - 1, topicList);
             }
-
-            kitapTopicsCache.add(topicList);
-        }
+        }).start();
     }
 
 
-
+//test
     private void applySearchFilter(String query) {
         String normalizedQuery = normalize(query);
 
-        for (int i = 0; i < kitapImages.size(); i++) {
-            ImageView kitapImage = kitapImages.get(i);
-            CardView kitapImageCheckBox = kitapImagesCheckBox.get(i);
+        for (int i = 0; i < bookList.size(); i++) {
+            Book book = bookList.get(i);
+            int bookIndex = book.getBookNumber() - 1; // 0-based for topics cache
 
-            String kitapName = getResources().getResourceEntryName(kitapImage.getId());
-            String kitapNumber = kitapName.replaceAll("[^0-9]", "");
+            String kitapName = "book" + book.getBookNumber();
             String normalizedKitapName = normalize(kitapName);
 
             boolean matches = false;
 
-            // 1) Check book name
             if (normalizedKitapName.contains(normalizedQuery)) {
                 matches = true;
             }
 
-            // 2) Check topics from CACHE
             if (!matches && !normalizedQuery.isEmpty()) {
-                List<String> topics = kitapTopicsCache.get(i);
+                List<String> topics = kitapTopicsCache.get(bookIndex);
                 for (String t : topics) {
                     if (t.contains(normalizedQuery)) {
                         matches = true;
@@ -329,9 +394,10 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
 
-            kitapImage.setVisibility(matches || normalizedQuery.isEmpty() ? View.VISIBLE : View.GONE);
-            kitapImageCheckBox.setVisibility(matches || normalizedQuery.isEmpty() ? View.VISIBLE : View.GONE);
+            book.setVisible(matches || normalizedQuery.isEmpty());
         }
+
+        bookAdapter.refreshFilter();
     }
 
     @Override

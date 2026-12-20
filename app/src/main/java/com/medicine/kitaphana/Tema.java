@@ -55,21 +55,17 @@ public class Tema extends AppCompatActivity {
         textScale = prefs.getFloat(KEY_TEXT_SCALE, 1.0f);
 
         // Construct the name
-        String resourceName = MainActivity.tema + MainActivity.currentLanguage;
-        int resId = getResources().getIdentifier(resourceName, "string", getPackageName());
+        String lang = (MainActivity.currentLanguage != null && !MainActivity.currentLanguage.isEmpty())
+                ? MainActivity.currentLanguage : "TM";
 
-        String topicText;
-        if (resId != 0) {
-            topicText = getString(resId);
-        } else {
-            // Fallback: Use a default string or an empty string to prevent the crash
-            topicText = "Resource not found: " + resourceName;
-        }
+        String resourceName = MainActivity.tema + lang;
+        int resId = getResources().getIdentifier(resourceName, "string", getPackageName());
+        String topicText = (resId != 0) ? getString(resId) : MainActivity.tema;
         t.setText(topicText);
 
         // Load header text
-        int resId_h = getResources().getIdentifier((MainActivity.tema + "H" + MainActivity.currentLanguage), "string", getPackageName());
-        String headerText = getString(resId_h);
+        int resId_h = getResources().getIdentifier(MainActivity.tema + "H" + lang, "string", getPackageName());
+        String headerText = (resId_h != 0) ? getString(resId_h) : MainActivity.tema;
         h.setText(headerText);
 
         // Highlight search text if available

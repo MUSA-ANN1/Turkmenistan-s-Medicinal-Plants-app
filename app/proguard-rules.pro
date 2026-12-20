@@ -19,3 +19,16 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Markwon
+-keep class io.noties.markwon.** { *; }
+-keep class io.noties.prism4j.** { *; }
+
+# Gemini / Google AI
+-keep class com.google.ai.** { *; }
+
+# TensorFlow
+-keep class org.tensorflow.** { *; }
+
+# Your app
+-keep class com.medicine.kitaphana.** { *; }

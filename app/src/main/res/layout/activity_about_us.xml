@@ -152,7 +152,7 @@
 
                                 </androidx.cardview.widget.CardView>
 
-                                <!--<androidx.cardview.widget.CardView
+                                <androidx.cardview.widget.CardView
                                     android:id="@+id/profile2"
                                     android:layout_width="160dp"
                                     android:layout_height="227dp"
@@ -222,7 +222,7 @@
 
                                     </LinearLayout>
 
-                                </androidx.cardview.widget.CardView>-->
+                                </androidx.cardview.widget.CardView>
                             </LinearLayout>
 
                             <LinearLayout
@@ -273,7 +273,7 @@
                                     android:layout_width="160dp"
                                     android:layout_marginEnd="10dp"/>
 
-                                <!--<androidx.cardview.widget.CardView
+                                <androidx.cardview.widget.CardView
                                     android:id="@+id/profile3ac"
                                     android:layout_width="160dp"
                                     android:layout_height="wrap_content"
@@ -308,7 +308,7 @@
 
                                     </LinearLayout>
 
-                                </androidx.cardview.widget.CardView>-->
+                                </androidx.cardview.widget.CardView>
 
                             </LinearLayout>
 
