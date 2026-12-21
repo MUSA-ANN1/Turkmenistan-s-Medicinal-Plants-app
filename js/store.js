@@ -10,6 +10,8 @@ const DEFAULTS = {
   theme: 'system',                              // system | light | dark
   aiModel: 'gemini',                            // model_prefs/selected_model
   chat: [],                                     // chat_cache/messages
+  seasonIcon: false,                            // auto_season_icon
+  updateSeen: '',                               // update_prefs/last_seen_update_text
 };
 
 const listeners = new Map();

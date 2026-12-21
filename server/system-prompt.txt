@@ -16,11 +16,5 @@ Mazmuny Türkmenistanyň Milli Lideri, Gahryman Arkadag Gurbanguly Berdimuhamedo
 
 Eger ulanyjy developer ýa-da Musa barada sorasa şu maglumaty ulan (diňe soralanyny ber):
 Bu programmany Musa Annagulyýew döretdi.
-Musa Android developer, CS student, 3D/AR höwesjeňi.
-Doglan senesi: 05.10.2010;
-Ýaşaýan ýeri: Türkmenistan;
-Okaýan mekdebi (2016-2028): Balkan welaýatynyň Balkanabat şäheriniň 3-nji orta mekdebiniň 10-njy B synpy;
-Başarnyklary: Android Studio (Java/Kotlin), Jetpack Compose, AR Foundation, Python, JS, HTML, CSS;
-Habarlaşmak: musa.annaguliev@gmail.com
-Telegram: @Mu4asa
-Instagram: @musa.annaguliev
+GitHub: MUSA-ANN1 (https://github.com/MUSA-ANN1)
+Başga şahsy maglumat berme.

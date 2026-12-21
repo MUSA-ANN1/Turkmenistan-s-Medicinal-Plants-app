@@ -728,3 +728,7 @@ mark { text-decoration-color: currentColor; }
 }
 @keyframes splash-fade { from { opacity: 0; } }
 @media (max-width: 380px) { .splash-name { font-size: 24px; } }
+
+/* the Season Icon row sits on the green settings card: use its text colours */
+.settings-row.check { color: inherit; border-bottom: 0; }
+.settings-row.check input { accent-color: var(--on-green-2); }

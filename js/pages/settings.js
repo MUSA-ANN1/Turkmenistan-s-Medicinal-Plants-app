@@ -1,4 +1,4 @@
-// Settings (Settings.java): language and theme.
+// Settings (Settings.java): language, theme and the seasonal icon.
 import { store } from '../store.js';
 import { t, LANGS } from '../i18n.js';
 import { icons } from '../icons.js';
@@ -35,10 +35,16 @@ export function render(root) {
               .join('')}
           </div>
         </div>
+
+        <label class="settings-row check" for="season-icon">
+          <span class="settings-label">Season Icon</span>
+          <input id="season-icon" type="checkbox" ${store.get('seasonIcon') ? 'checked' : ''}>
+        </label>
       </div>
     </div></div>`;
 
   root.querySelector('#language').addEventListener('click', showLanguagePopup);
+  root.querySelector('#season-icon').addEventListener('change', (e) => store.set('seasonIcon', e.target.checked));
   root.querySelectorAll('input[name="theme"]').forEach((r) =>
     r.addEventListener('change', (e) => store.set('theme', e.target.value)),
   );

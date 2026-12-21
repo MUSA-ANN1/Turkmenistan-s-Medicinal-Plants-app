@@ -2,7 +2,8 @@
 import { store } from './store.js';
 import { loadUI, t, htmlLang } from './i18n.js';
 import { loadContent } from './data.js';
-import { applyTheme } from './appearance.js';
+import { applyTheme, applySeasonIcon } from './appearance.js';
+import { maybeShowWhatsNew } from './whats-new.js';
 import { initNav, renderNav, closeMenu } from './nav.js';
 import { esc } from './ui.js';
 
@@ -126,12 +127,14 @@ function finishSplash() {
 
 async function boot() {
   applyTheme();
+  applySeasonIcon();
   await loadUI();
   initNav();
   setupGlobalActions();
   render();
   // Parse the 1.2 MB plant data only after the opening screen, so it never competes with it.
   const warm = () => loadContent().catch(() => {});
+  finishSplash().then(maybeShowWhatsNew);
   finishSplash().then(() => ('requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 2000 }) : setTimeout(warm, 200)));
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -144,6 +147,10 @@ store.on('lang', () => {
   render();
 });
 store.on('theme', applyTheme);
+store.on('seasonIcon', () => {
+  applySeasonIcon();
+  render();
+});
 
 boot().catch((err) => {
   console.error(err);

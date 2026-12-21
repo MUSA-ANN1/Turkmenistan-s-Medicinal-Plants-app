@@ -1,6 +1,6 @@
 // Service worker: makes the app work offline, like the Android version.
 // Bump VERSION whenever app files change so clients pick up the new copy.
-const VERSION = 'kitaphana-v21';
+const VERSION = 'kitaphana-v23';
 const DEV = ['localhost', '127.0.0.1'].includes(self.location.hostname);
 
 const SHELL = [
@@ -20,6 +20,7 @@ const SHELL = [
   'js/nav.js',
   'js/cards.js',
   'js/ai-client.js',
+  'js/whats-new.js',
   'js/pages/home.js',
   'js/pages/book.js',
   'js/pages/topic.js',
@@ -37,6 +38,7 @@ const SHELL = [
   'assets/fonts/libre-franklin-latin-ext.woff2',
   'assets/img/icon_app.png',
   'assets/img/icon-192.png',
+  ...['w', 's', 'su', 'a', 'r'].map((x) => `assets/img/icon_app_${x}.png`),
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16].map((n) => `assets/img/kitap${n}.png`),
 ];
 

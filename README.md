@@ -1,6 +1,6 @@
 # Türkmenistanyň Dermanlyk Ösümlikleri — Web
 
-The web version of the Android app in [`android-src/`](android-src/): an offline reference of
+The web version of the Android app (the `main` branch of this repository): an offline reference of
 Turkmenistan's medicinal plants in Turkmen, English, Russian, Japanese and Spanish.
 
 ## Run it

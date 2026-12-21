@@ -6,8 +6,9 @@ Outputs (relative to the project root):
   data/content-<LANG>.json Plant topics: { "K1T1": { "h": header, "t": text }, ... }
   data/index.json          Which topics/books exist in which language
 
-Run again whenever android-src/app/src/main/res/values/strings.xml changes:
-  python3 scripts/extract_strings.py
+Run again whenever the Android app's strings.xml changes (pass its path, or keep a copy of the
+Android project in android-src/):
+  python3 scripts/extract_strings.py [path/to/app/src/main/res/values/strings.xml]
 """
 import json
 import re
@@ -17,7 +18,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "android-src/app/src/main/res/values/strings.xml"
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "android-src/app/src/main/res/values/strings.xml"
 OUT = ROOT / "data"
 LANGS = ["TM", "EN", "RU", "JP", "ES"]
 
