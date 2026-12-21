@@ -1,0 +1,145 @@
+{
+ "app_name": {
+  "*": "Türkmenistanyň Dermanlyk ösümlikler kitaplary"
+ },
+ "Kitaplar": {
+  "EN": "Books",
+  "TM": "Kitaplar",
+  "RU": "Книги",
+  "JP": "本",
+  "ES": "Libros"
+ },
+ "home": {
+  "EN": "Home",
+  "TM": "Baş sahypa",
+  "RU": "Главная",
+  "JP": "ホーム",
+  "ES": "Inicio"
+ },
+ "settings": {
+  "EN": "Settings",
+  "TM": "Sazlamalar",
+  "RU": "Настройки",
+  "JP": "設定",
+  "ES": "Configuración"
+ },
+ "saved": {
+  "EN": "Saved",
+  "TM": "Saklananlar",
+  "RU": "Сохранённые",
+  "JP": "保存済み",
+  "ES": "Guardados"
+ },
+ "about_app": {
+  "EN": "About App",
+  "TM": "Programma barada",
+  "RU": "О приложении",
+  "JP": "アプリについて",
+  "ES": "Acerca de la aplicación"
+ },
+ "about_app_ex": {
+  "TM": "“Türkmenistanyň dermanlyk ösümlikler kitaplary” programmasy Gahryman Arkadagymyz\nGurbanguly Berdimuhamedow tarapyndan ýazylan “Türkmenistanyň dermanlyk ösümlikleri” atly gymmatly eserine esaslanýar.\n\nProgramma ähli kitaplary oflaýn görnüşde öz içine alýar, ulanyja goşmaça PDF faýllaryny ýüklemegiň zerurlygy ýok. Programma ýeňil, diňe takmynan 35 MB, Android 7+ enjamlary üçin amatly bolup, köne telefonlarda hem rahat işleýär.\n\nProgramma ýaşyl reňklerde taýýarlanylyp, ösümlikleriň tebigy öwüşginini görkezýär. Ulanyjy üçin ýönekeý we düşnükli interfeýse eýedir.\n\nGözleg funksiýasy arkaly ösümligiň adyny ýa-da keseli girizip, degişli maglumatlary 1 sekunddan az wagtda tapmak bolýar. Şeýle hem tema boýunça süzgüç (mysal: K1T12) bar.\n\nUllanyjylar iki barmaklary bilen ulaltmak/kiçeltmek mümkinçiligi bar we bu sazlama ýatda saklanýar. Gara re mode (Dark Mode) gijeki okamak üçin amatlydyr.\n\nProgramma mugt bolup, internet talap etmeýär we bilim ulgamynda, aýratyn-da talyplar we olimpiada taýýarlanýan ýaşlar üçin örän peýdalydyr.",
+  "EN": "“Medicinal Plants of Turkmenistan Books” is an offline mobile application based on the valuable work “Medicinal Plants of Turkmenistan” written by our Hero Arkadag\nGurbanguly Berdimuhamedov.\n\nAll books are fully included inside the app — no need to download separate PDF files. The app is lightweight (around 35 MB), supports Android 7+, and works smoothly even on older devices.\n\nThe user interface is simple, user-friendly, and designed in green tones symbolizing nature and plants.\n\nA powerful search system allows users to find plant names or diseases in less than one second. Advanced filtering by book and topic (e.g. K1T12) is also available.\n\nUsers can zoom text with two fingers while reading, and the zoom level is saved automatically. Dark Mode provides a comfortable night reading experience.\n\nThe app is free, works without internet, and is ideal for education, students, and olympiad preparation.",
+  "RU": "Приложение «Лекарственные растения Туркменистана» создано на основе фундаментального труда «Лекарственные растения Туркменистана», написанного нашим Героем Аркадагом\nГурбангулы Бердымухамедовым.\n\nВсе книги полностью доступны офлайн — нет необходимости загружать отдельные PDF-файлы. Приложение занимает около 35 МБ, поддерживает Android 7+ и отлично работает даже на старых устройствах.\n\nИнтерфейс простой и удобный, выполнен в зелёных тонах, символизирующих природу.\n\nБыстрый поиск позволяет находить растения или заболевания менее чем за 1 секунду. Доступна фильтрация по книгам и темам (например, K1T12).\n\nФункция масштабирования двумя пальцами сохраняется автоматически. Тёмный режим идеально подходит для чтения ночью.\n\nПриложение бесплатное, не требует интернета и широко используется в образовательных целях.",
+  "JP": "「トルクメニスタンの薬用植物書籍」は、英雄アルカダグ・グルバングル・ベルディムハメドフ氏による著書\n\n「トルクメニスタンの薬用植物」を基に開発されたオフラインアプリです。\n\nすべての書籍はアプリ内に含まれており、追加のPDFダウンロードは不要です。\n\nアプリ容量は約 35MB と軽量で、Android 7以上 に対応しています。\n\n自然と植物を象徴する緑色を基調とした、シンプルで使いやすいUIを採用しています。\n\n検索機能により、植物名や病名を 1秒未満 で見つけることができます。\n\nピンチ操作で文字サイズを調整でき、その設定は保存されます。\n\nダークモードも搭載されています。\n\n教育用途や学生に最適な、無料・オフライン対応アプリです。",
+  "ES": "“Libros de Plantas Medicinales de Turkmenistán” es una aplicación móvil sin conexión basada en la obra\n\n“Plantas Medicinales de Turkmenistán” escrita por nuestro Héroe Arkadag\nGurbanguly Berdimuhamedov.\n\nTodos los libros están incluidos dentro de la aplicación, sin necesidad de descargar archivos PDF adicionales.\n\nLa aplicación es ligera (aprox. 35 MB), compatible con Android 7+ y funciona bien incluso en teléfonos antiguos.\n\nLa interfaz es simple, amigable y diseñada en tonos verdes que representan la naturaleza.\n\nEl sistema de búsqueda permite encontrar plantas o enfermedades en menos de un segundo, con filtros por libro y tema.\n\nEl zoom con dos dedos se guarda automáticamente y el modo oscuro es ideal para leer de noche.\n\nEs una aplicación gratuita, sin necesidad de internet, muy útil para educación y estudiantes."
+ },
+ "about_us": {
+  "EN": "About Us",
+  "TM": "Biz barada",
+  "RU": "О нас",
+  "JP": "私たちについて",
+  "ES": "Sobre nosotros"
+ },
+ "about_us_ex": {
+  "TM": "Bu mobil programma “Türkmenistanyň dermanlyk ösümlikler kitaplary” ady bilen döredildi we ol Gahryman Arkadagymyz, türkmen halkynyň Milli Lideri, lukmancylyk ylymynyň doktory, professor\nGurbanguly Berdimuhamedow tarapyndan ýazylan “Türkmenistanyň dermanlyk ösümlikleri” atly gymmatly ylmy esere esaslanýar.\n\nArkadagymyz özüniň çuňňur ylmy garaýyşlarynda dermanlyk ösümlikleriň adamyň saglygyny goramakda, bedeniň we ruhuň sazlaşygyny saklamakda aýratyn orun eýeleýändigini nygtaýar. Bu eser türkmen topragynyň tebigy baýlyklaryna bolan beýik hormatyň we halk lukmançylygynyň ylmy derejede ösdürilmeginiň aýdyň mysalydyr.\n\nBu programma halkymyza dermanlyk ösümlikler baradaky gymmatly maglumatlary häzirki zaman tehnologiýalarynyň üsti bilen elýeterli etmek maksady bilen döredildi.\n\nProgramma TrioWeb toparyndan Musa Annagulyýew düzdi.\n\nEger programmada islendik ýalňyşlyk ýa-da teklip bar bolsa, biziň bilen habarlaşmagyňyzy haýyş edýäris.\n\nHabarlaşmak üçin\nEmail musa.annaguliev@gmail.com\nTelefon +993 61 192383\nInstagram musa.annaguliev",
+  "EN": "The mobile application “Medicinal Plants of Turkmenistan Books” is developed based on the valuable scientific work “Medicinal Plants of Turkmenistan” written by the Hero Arkadag, National Leader of the Turkmen people, Doctor of traditional medical science, Professor\nGurbanguly Berdimuhamedov.\n\nIn his deep scientific vision, Arkadag emphasizes that medicinal plants play a crucial role in protecting human health and maintaining harmony between body and soul. This work reflects great respect for the natural wealth of Turkmen land and the elevation of traditional medicine to a scientific level.\n\nThis application was created to make this precious knowledge accessible through modern digital technologies.\n\nThe application was developed by Musa Annagulyyew from the TrioWeb team.\n\nIf you find any errors or have suggestions, please contact us.\n\nContact\nEmail musa.annaguliev@gmail.com\nPhone +993 61 192383\nInstagram musa.annaguliev",
+  "RU": "Мобильное приложение «Лекарственные растения Туркменистана» создано на основе ценного научного труда «Лекарственные растения Туркменистана», написанного Героем Аркадагом, Национальным Лидером туркменского народа, доктором науки народной медицины, профессором\nГурбангулы Бердымухамедовым.\n\nВ своих глубоких научных взглядах Аркадаг подчеркивает, что лекарственные растения играют важную роль в сохранении здоровья человека и гармонии тела и духа. Этот труд является ярким примером уважения к природным богатствам туркменской земли и развития народной медицины на научной основе.\n\nПриложение создано для предоставления этих ценных знаний с помощью современных цифровых технологий.\n\nПриложение разработано Мусой Аннагулыевым из команды TrioWeb.\n\nЕсли вы обнаружите ошибки или у вас есть предложения, пожалуйста, свяжитесь с нами.\n\nКонтакты\nEmail musa.annaguliev@gmail.com\nТелефон +993 61 192383\nInstagram musa.annaguliev",
+  "JP": "モバイルアプリ「トルクメニスタンの薬用植物書籍」は、トルクメン人民の国家指導者であり、伝統医学の博士、教授である英雄アルカダグ グルバングル ベルディムハメドフ氏によって執筆された貴重な科学書「トルクメニスタンの薬用植物」に基づいて開発されました。\n\nアルカダグ氏は、薬用植物が人間の健康を守り、心身の調和を維持する上で重要な役割を果たすことを強調しています。本作品は、トルクメンの大地の自然資源への深い敬意と伝統医学の科学的発展を示しています。\n\n本アプリは、これらの貴重な知識を現代のデジタル技術を通じて提供するために作成されました。\n\n本アプリはTrioWebチームのムサ・アンナグリエフによって開発されました。\n\n誤りや提案がある場合はご連絡ください。\n\n連絡先\nEmail musa.annaguliev@gmail.com\n電話 +993 61 192383\nInstagram musa.annaguliev",
+  "ES": "La aplicación móvil “Libros de Plantas Medicinales de Turkmenistán” está desarrollada sobre la base de la valiosa obra científica “Plantas Medicinales de Turkmenistán”, escrita por el Héroe Arkadag, Líder Nacional del pueblo turcomano, doctor en ciencia de la medicina tradicional y profesor\nGurbanguly Berdimuhamedov.\n\nEn su profunda visión científica, Arkadag destaca que las plantas medicinales desempeñan un papel fundamental en la protección de la salud humana y en el equilibrio del cuerpo y el espíritu. Esta obra refleja un gran respeto por la riqueza natural de la tierra turcomana y el desarrollo científico de la medicina tradicional.\n\nEsta aplicación fue creada para hacer accesible este valioso conocimiento mediante tecnologías digitales modernas.\n\nLa aplicación fue desarrollada por Musa Annagulyyew del equipo TrioWeb.\n\nSi encuentra algún error o tiene sugerencias, por favor contáctenos.\n\nContacto\nEmail musa.annaguliev@gmail.com\nTeléfono +993 61 192383\nInstagram musa.annaguliev"
+ },
+ "Gözle": {
+  "EN": "Search",
+  "TM": "Gözle",
+  "RU": "Поиск",
+  "JP": "検索",
+  "ES": "Buscar"
+ },
+ "Boýunça_süzüň": {
+  "EN": "Filter by",
+  "TM": "Boýunça süzüň",
+  "RU": "Фильтровать по",
+  "JP": "フィルター条件",
+  "ES": "Filtrar por"
+ },
+ "Bolýar": {
+  "EN": "Okey",
+  "TM": "Bolýar",
+  "RU": "Окей",
+  "JP": "オーケー",
+  "ES": "Bueno"
+ },
+ "Temaň_belgisi": {
+  "EN": "Topic number",
+  "TM": "Temaň belgisi",
+  "RU": "Номер темы",
+  "JP": "トピック番号",
+  "ES": "Número de tema"
+ },
+ "Tema": {
+  "EN": "Topic",
+  "TM": "Tema",
+  "RU": "Тема",
+  "JP": "トピック",
+  "ES": "Tema"
+ },
+ "Temaň_ady": {
+  "EN": "Topic name",
+  "TM": "Temaň ady",
+  "RU": "Название темы",
+  "JP": "トピック名",
+  "ES": "Nombre del tema"
+ },
+ "Diller": {
+  "EN": "Languages",
+  "TM": "Diller",
+  "RU": "Языки",
+  "JP": "言語",
+  "ES": "Idiomas"
+ },
+ "Ispan_dili": {
+  "EN": "Spanish",
+  "TM": "Ispan dili",
+  "RU": "Испанский",
+  "JP": "スペイン語",
+  "ES": "Español"
+ },
+ "Ýapon_dili": {
+  "EN": "Japanese",
+  "TM": "Ýapon dili",
+  "RU": "Японский",
+  "JP": "日本語",
+  "ES": "Japonés"
+ },
+ "Rus_dili": {
+  "EN": "Russian",
+  "TM": "Rus dili",
+  "RU": "Русский",
+  "JP": "ロシア",
+  "ES": "Ruso"
+ },
+ "Iňlis_dili": {
+  "EN": "English",
+  "TM": "Iňlis dili",
+  "RU": "Английский",
+  "JP": "英語",
+  "ES": "Inglés"
+ },
+ "Türkmen_dili": {
+  "EN": "Turkmen",
+  "TM": "Türkmen dili",
+  "RU": "Туркменский",
+  "JP": "トルクメン語",
+  "ES": "Turcomano"
+ }
+}

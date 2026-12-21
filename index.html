@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tk" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Türkmenistanyň Dermanlyk ösümlikler kitaplary</title>
+  <meta name="description" content="Türkmenistanyň dermanlyk ösümlikleri barada elektron kitaplar: gözleg, saklananlar, 5 dil, TakykAI kömekçi.">
+  <meta name="theme-color" content="#567D5D">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" id="favicon" href="assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- the opening screen's font and logo, so its text never swaps fonts mid-fade -->
+  <link rel="preload" href="assets/fonts/framd.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/img/icon_app.png" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a light/dark flash.
+    try {
+      var p = JSON.parse(localStorage.getItem('kitaphana.theme') || '"system"');
+      var dark = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+    // The opening screen plays once a visit; decide before first paint so it never flashes.
+    try {
+      if (sessionStorage.getItem('kitaphana.splash')) document.documentElement.classList.add('no-splash');
+      else sessionStorage.setItem('kitaphana.splash', '1');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Opening screen (SplashActivity). It is in the HTML so it is the first thing painted,
+       and its CSS animation starts at once, before any script has loaded. app.js removes it. -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-mesh"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span><span class="blob blob-4"></span></div>
+    <p class="splash-dedication">Türkmenistanyň Milli Lideri,<br>Gahryman Arkagymyz,<br>Gurbanguly Berdimuhamedow</p>
+    <div class="splash-center">
+      <div class="splash-logo"><img src="assets/img/icon_app.png" alt="" width="150" height="150" fetchpriority="high"></div>
+      <p class="splash-name">Türkmenistanyň Dermanlyk ösümlikler kitaplary</p>
+    </div>
+  </div>
+  <header class="site-header" id="site-header"></header>
+  <nav class="sheet" id="sheet" aria-label="Menu" inert></nav>
+  <main class="view" id="view" tabindex="-1"></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <noscript><p style="padding:2rem">JavaScript is required.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
