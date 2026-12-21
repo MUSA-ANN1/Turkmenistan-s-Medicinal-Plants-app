@@ -1,0 +1,5 @@
+// Shared build settings. API keys live in Secrets.xcconfig (not committed).
+// Copy Secrets.example.xcconfig to Secrets.xcconfig and fill in your keys.
+GEMINI_API_KEY =
+QAMAR_API_KEY =
+#include? "Secrets.xcconfig"
