@@ -72,7 +72,7 @@ dependencies {
     implementation(libs.guava)
 
     /*implementation(libs.tensorflow.lite)
-    //implementation(libs.tensorflow.lite.support)
+    implementation(libs.tensorflow.lite.support)
     implementation("androidx.camera:camera-core:1.3.1")
     implementation("androidx.camera:camera-camera2:1.3.1")
     implementation("androidx.camera:camera-lifecycle:1.3.1")
