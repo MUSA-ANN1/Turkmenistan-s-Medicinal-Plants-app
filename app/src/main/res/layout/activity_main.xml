@@ -81,7 +81,7 @@
                                 android:textColor="@color/text_color"
                                 android:textColorHint="@color/whitish_green"
                                 android:textColorHighlight="@color/whitish_green"
-                                android:textSize="20dp" />
+                                android:textSize="20sp" />
 
                         </LinearLayout>
 
@@ -128,7 +128,7 @@
                     android:paddingLeft="10dp"
                     android:text="@string/KitaplarTM"
                     android:textColor="@color/kitaplar"
-                    android:textSize="25dp" />
+                    android:textSize="25sp" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/booksRecyclerView"

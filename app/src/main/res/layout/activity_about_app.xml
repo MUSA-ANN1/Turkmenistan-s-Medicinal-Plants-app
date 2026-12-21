@@ -112,7 +112,7 @@
                         android:paddingLeft="10dp"
                         android:text="@string/about_appTM"
                         android:textColor="@color/kitaplar"
-                        android:textSize="25dp" />
+                        android:textSize="25sp" />
 
                     <TextView
                         android:id="@+id/about_app_ex"
@@ -124,7 +124,7 @@
                         android:paddingLeft="10dp"
                         android:text="@string/about_app_exTM"
                         android:textColor="@color/kitaplar"
-                        android:textSize="20dp" />
+                        android:textSize="20sp" />
 
                 </LinearLayout>
             </ScrollView>

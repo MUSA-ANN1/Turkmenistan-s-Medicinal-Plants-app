@@ -85,7 +85,7 @@
                         android:paddingLeft="10dp"
                         android:text="@string/about_usTM"
                         android:textColor="@color/kitaplar"
-                        android:textSize="25dp" />
+                        android:textSize="25sp" />
 
                     <TextView
                         android:id="@+id/about_app_ex"
@@ -97,7 +97,7 @@
                         android:paddingLeft="10dp"
                         android:text="@string/about_us_exTM"
                         android:textColor="@color/kitaplar"
-                        android:textSize="20dp" />
+                        android:textSize="20sp" />
 
                     <HorizontalScrollView
                         android:layout_width="match_parent"
@@ -146,7 +146,7 @@
                                             android:gravity="top|center"
                                             android:text="Musa Annagulyýew\n\n\n◦ Android Software Engineer\n\n◦ UI/UX designer"
                                             android:textColor="@color/whitish_green"
-                                            android:textSize="11dp" />
+                                            android:textSize="11sp" />
 
                                     </LinearLayout>
 
@@ -182,7 +182,7 @@
                                             android:gravity="top|center"
                                             android:text="Suraý Annagulyýewa\n\n\n◦ Creative UI / UX Designer\n\n◦ Visual Design Architect"
                                             android:textColor="@color/whitish_green"
-                                            android:textSize="11dp" />
+                                            android:textSize="11sp" />
 
                                     </LinearLayout>
 
@@ -218,7 +218,7 @@
                                             android:gravity="top|center"
                                             android:text="Ysmaýyl Mämmetgeldiýew\n\n\n◦ Network &amp; Systems Engineer\n\n◦ Infrastructure Specialist"
                                             android:textColor="@color/whitish_green"
-                                            android:textSize="11dp" />
+                                            android:textSize="11sp" />
 
                                     </LinearLayout>
 
@@ -259,7 +259,7 @@
                                             android:gravity="top|center"
                                             android:text="MUSA-ANN1"
                                             android:textColor="@color/whitish_green"
-                                            android:textSize="11dp"
+                                            android:textSize="11sp"
                                             android:linksClickable="true"
                                             android:autoLink="web"
                                             android:textColorLink="@color/whitish_green"/>
@@ -301,7 +301,7 @@
                                             android:gravity="top|center"
                                             android:text="smile-web-tech"
                                             android:textColor="@color/whitish_green"
-                                            android:textSize="11dp"
+                                            android:textSize="11sp"
                                             android:linksClickable="true"
                                             android:autoLink="web"
                                             android:textColorLink="@color/whitish_green"/>
