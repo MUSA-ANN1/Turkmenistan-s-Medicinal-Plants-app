@@ -6,11 +6,16 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C698E03030D97ADA004B220A /* Untitled.swift in Sources */ = {isa = PBXBuildFile; fileRef = C698E02F30D97AD8004B220A /* Untitled.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		A10000000000000000000001 /* Kitaphana.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kitaphana.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000002 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		A10000000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000004 /* Kitaphana.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Kitaphana.entitlements; sourceTree = "<group>"; };
+		C698E02F30D97AD8004B220A /* Untitled.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Untitled.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -35,6 +40,7 @@
 		A40000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				C698E02F30D97AD8004B220A /* Untitled.swift */,
 				A20000000000000000000001 /* Kitaphana */,
 				A40000000000000000000003 /* Config */,
 				A40000000000000000000002 /* Products */,
@@ -126,6 +132,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C698E03030D97ADA004B220A /* Untitled.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
