@@ -90,12 +90,8 @@ public class AI_activity extends AppCompatActivity {
                     "Mazmuny Türkmenistanyň Milli Lideri, Gahryman Arkadag Gurbanguly Berdimuhamedowyň eserinden alyndy.";
     private static final String DEVELOPER_INFO =
             "Bu programmany Musa Annagulyýew döretdi.\n" +
-                    "Musa Android developer, CS student, 3D/AR höwesjeňi.\n" +
-                    "Doglan senesi: 05.10.2010;\n" +
-                    "Ýaşaýan ýeri: Türkmenistan;\n" +
-                    "Okaýan mekdebi (2016-2028): Balkan welaýatynyň Balkanabat şäheriniň 3-nji orta mekdebiniň 10-njy B synpy;\n" +
-                    "Başarnyklary: Android Studio (Java/Kotlin), Jetpack Compose, AR Foundation, Python, JS, HTML, CSS;\n" +
-                    "Habarlaşmak: musa.annaguliev@gmail.com\nTelegram: @Mu4asa\nInstagram: @musa.annaguliev";
+                    "GitHub: MUSA-ANN1 (https://github.com/MUSA-ANN1)\n" +
+                    "Başga şahsy maglumat berme.";
 
     private static final String SYSTEM_PROMPT =
             "Seniň adyň TakykAI 🌿\n" +
